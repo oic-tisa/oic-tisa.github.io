@@ -467,23 +467,22 @@ img.avatar { width: 48px; height: 48px; }
 .uni img { display: block; width: 100%; max-width: 240px; height: auto; }
 [hidden] { display: none !important; }
 
-.rec{margin:0;font-size:14px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.rec span{background:var(--mark);color:#111;padding:6px 12px;font-size:clamp(18px,2vw,22px)}
 
-.jC{background:#eef5ff;color:#111;padding-block:clamp(72px,9vw,120px);position:relative}
-.jC::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--tri)}
-.jC .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,64px);align-items:center}
-.jC .txt{display:flex;flex-direction:column;gap:20px}
-.jC h2{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.25;font-weight:700}
-.jC .pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.jC .pts li{background:#fff;border-top:4px solid var(--accent);padding:12px 14px;font-size:12px;color:#555b66;display:flex;flex-direction:column;gap:4px}
-.jC .pts li:nth-child(2){border-color:var(--green)}.jC .pts li:nth-child(3){border-color:var(--mark)}
-.jC .pts b{font-size:18px;color:#111}
-.jC figure{margin:0}
-.jC figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.jC .btn.solid{background:#111;color:#fff;border-color:#111}
-.jC .btn.line{color:#111;border-color:#111;background:#fff}
-@media(max-width:760px){.jC .grid{grid-template-columns:1fr}}
+/* 部員募集の広告（右上） */
+.recruit { position: fixed; right: 20px; top: 84px; z-index: 50; width: 176px; background: #ffffff; color: #111111; border: 1px solid #111111; box-shadow: 6px 6px 0 rgba(17,17,17,.9); padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.recruit::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tri); }
+.recruit .tag { margin: 4px 0 0; background: var(--mark); padding: 4px 10px; font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+.recruit .en { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+.recruit .code { display: block; width: 124px; height: 124px; margin-top: 4px; image-rendering: pixelated; }
+.recruit .ig { font-size: 12px; font-weight: 700; color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+.recruit .x { position: absolute; right: 4px; top: 8px; width: 24px; height: 24px; border: 0; background: transparent; font-size: 18px; line-height: 1; cursor: pointer; color: #555b66; }
+.recruit.is-closed { display: none; }
+@media (max-width: 700px) {
+  .recruit { top: auto; bottom: 14px; right: 14px; width: auto; flex-direction: row; gap: 10px; padding: 12px 40px 12px 12px; box-shadow: 4px 4px 0 rgba(17,17,17,.9); }
+  .recruit .en, .recruit .code { display: none; }
+  .recruit .tag { margin: 0; font-size: 15px; }
+  .recruit .x { top: 50%; transform: translateY(-50%); }
+}
 </style>
 
 <div class="topline"></div>
@@ -500,6 +499,15 @@ img.avatar { width: 48px; height: 48px; }
     </nav>
   </div>
 </header>
+
+<!-- ===== 部員募集の広告（右上に出る。いらなくなったら この aside を消す） ===== -->
+<aside class="recruit" id="recruit" aria-label="部員募集">
+  <button class="x" type="button" aria-label="閉じる">×</button>
+  <p class="tag">部員募集中！</p>
+  <p class="en">Members wanted</p>
+  <img class="code" src="images/instagram-qr.png" alt="TISAのInstagram（@oictisa）を開くQRコード" width="124" height="124">
+  <a class="ig" href="https://www.instagram.com/oictisa/" target="_blank" rel="noopener">Instagram @oictisa ↗</a>
+</aside>
 
 <main>
 
@@ -589,13 +597,13 @@ img.avatar { width: 48px; height: 48px; }
       <div class="btns" style="margin-top:0"><a class="btn line" href="#events">すべてのイベントを見る / All events</a></div>
     </div>
   </section>
-  <!-- ===== 部員募集（ホームのいちばん下） ===== -->
-  <section class="jC">
-    <div class="wrap grid">
-      <div class="txt"><p class="rec"><span>部員募集中！</span> Members wanted</p><h2>TISAで、一緒に<br>イベントをつくろう。</h2>
-        <ul class="pts"><li><b>0円</b>加入・活動費 / Free</li><li><b>毎週水曜</b>16:45〜18:00 / Wed</li><li><b>OIC H221</b>活動場所 / Room</li></ul>
-        <div class="btns"><a class="btn solid" href="#join">参加する / Join us</a><a class="btn line" href="https://www.instagram.com/oictisa/" target="_blank" rel="noopener">Instagram ↗</a></div></div>
-      <figure><img src="images/home/join.jpg" alt="TISAのメンバーの集合写真" loading="lazy"></figure>
+  <section class="join-band">
+    <div class="bg" data-parallax="0.12"><img src="images/home/join.jpg" alt="" loading="lazy"></div>
+    <div class="wrap txt">
+      <p class="eyebrow">Join us</p>
+      <h2>TISAで、一緒に<br>イベントをつくろう。</h2>
+      <p class="lead">加入・活動は0円です。毎週水曜日 16:45〜18:00、OIC H221で活動しています。<br>Joining is free. We meet every Wednesday, 16:45–18:00 at OIC H221.</p>
+      <div class="btns"><a class="btn solid" href="#join">参加する / Join us</a><a class="btn line" href="https://www.instagram.com/oictisa/" target="_blank" rel="noopener">Instagram ↗</a></div>
     </div>
   </section>
 </div>
@@ -985,11 +993,11 @@ img.avatar { width: 48px; height: 48px; }
           </div>
         </li>
         <li class="member">
-          <figure class="pic" hidden><div class="blank" role="img" aria-label="写真（準備中）">[写真]</div></figure>
-          <div class="who"><span class="role">幹部 / Officer</span><span class="nm">ハルカ</span><span class="meta">―</span></div>
+          <figure class="pic" hidden><img src="images/members/2027-haruka.jpg" alt="ハルカ" loading="lazy" style="object-position:50% 40%"></figure>
+          <div class="who"><span class="role">広報 / PR</span><span class="nm">ハルカ</span><span class="meta">経営学部・2回生</span></div>
           <div class="about">
-            <dl class="qa"><div><dt>出身は？</dt><dd>―</dd></div><div><dt>趣味は？</dt><dd>―</dd></div><div><dt>好きなものは？</dt><dd>―</dd></div><div><dt>MBTIは？</dt><dd>―</dd></div><div class="wide" hidden><dt>TISAに入った理由は？</dt><dd>[記入]</dd></div></dl>
-            <p class="say" hidden>[ひとこと]</p>
+            <dl class="qa"><div><dt>出身は？</dt><dd>岡山県</dd></div><div><dt>趣味は？</dt><dd>カフェ巡り・料理（得意じゃないけど）</dd></div><div><dt>好きなものは？</dt><dd>髭男・辛い食べ物・スイーツ</dd></div><div><dt>MBTIは？</dt><dd>ISFP</dd></div><div class="wide" hidden><dt>TISAに入った理由は？</dt><dd>[記入]</dd></div></dl>
+            <p class="say">私は、イベントの参加だけでなく、企画・運営もやってみたいと思ってTISAに入りました！ぜひ一緒に活動しましょう！</p>
           </div>
         </li>
         <li class="member">
@@ -1505,5 +1513,16 @@ img.avatar { width: 48px; height: 48px; }
     window.addEventListener('hashchange', function () { requestAnimationFrame(update); });
     update();
   }
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('recruit');
+  if (!box) return;
+  try { if (sessionStorage.getItem('recruitClosed') === '1') box.classList.add('is-closed'); } catch (e) {}
+  box.querySelector('.x').addEventListener('click', function () {
+    box.classList.add('is-closed');
+    try { sessionStorage.setItem('recruitClosed', '1'); } catch (e) {}
+  });
 })();
 </script>
