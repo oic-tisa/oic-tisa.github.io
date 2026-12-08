@@ -250,7 +250,12 @@ img.avatar { width: 48px; height: 48px; }
 .cat details .body { padding-bottom: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: var(--muted); max-width: 65ch; }
 .cat details .body h4 { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--fg, #111); }
 .cat details .body ul, .cat details .body ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
+.cat details .body .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .cat details .body .links a { font-weight: 600; }
+.official { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; max-width: 900px; padding: 20px 24px; background: var(--soft); border-left: 4px solid var(--accent); }
+.official p { flex: 1 1 360px; font-size: 15px; }
+.official p span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.official .btn { flex: none; min-height: 48px; padding: 0 20px; font-size: 15px; }
 .cat .order { margin: 0 0 8px; padding: 14px 16px; background: var(--soft); font-size: 16px; }
 .cat .order small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .cat .memo { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
@@ -284,31 +289,32 @@ img.avatar { width: 48px; height: 48px; }
 
 /* Motion: hero photo slideshow with soft edges, soft-edged photo under TISAとは, scroll reveal and light parallax (all off with reduced motion) */
 .hero-wrap { position: relative; overflow: hidden; isolation: isolate; }
-.hero-bg { position: absolute; top: 0; bottom: 0; right: -4%; left: 34%; z-index: -1; opacity: 0.78; will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 58% 50%, #000 30%, rgba(0,0,0,0.5) 62%, transparent 92%);
-          mask-image: radial-gradient(ellipse 52% 58% at 58% 50%, #000 30%, rgba(0,0,0,0.5) 62%, transparent 92%); }
+.hero-bg { position: absolute; top: 0; bottom: 0; right: -4%; left: 34%; z-index: -1; opacity: 1; will-change: transform;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 58% 50%, #000 55%, rgba(0,0,0,0.6) 78%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 68% at 58% 50%, #000 55%, rgba(0,0,0,0.6) 78%, transparent 100%); }
 .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2.2s ease; animation: drift 18s ease-in-out infinite alternate; }
 .hero-bg img.is-on { opacity: 1; }
-@keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+@keyframes drift { from { transform: scale(1.01) translate(0, 0); } to { transform: scale(1.04) translate(-0.8%, -0.5%); } }
 .hero-word { position: absolute; left: -0.04em; bottom: -0.18em; z-index: -2; margin: 0; font-size: clamp(88px, 17vw, 240px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: rgba(15, 98, 196, 0.06); white-space: nowrap; pointer-events: none; }
 .hero h1, .hero .lead-en, .hero .lead { text-shadow: 0 0 18px #ffffff, 0 0 2px #ffffff; }
+@media (min-width: 801px) and (max-width: 1100px) { .hero-bg { left: 46%; opacity: 0.7; } }
 @media (max-width: 800px) {
   .hero-bg { left: 0; opacity: 0.3;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 60%, transparent 100%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 60%, transparent 100%); }
 }
 .soft-photo { margin: 56px 0 0; height: clamp(240px, 42vw, 480px); overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
           mask-composite: intersect; }
 .soft-photo img { display: block; width: 100%; height: 125%; object-fit: cover; will-change: transform; }
 .about-feature { position: relative; padding-bottom: 88px; }
 .about-top { position: relative; }
 .about-visual { margin: 0; height: clamp(300px, 50vw, 600px); overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
           mask-composite: intersect; }
 .about-visual img { display: block; width: 100%; height: 130%; margin-top: -8%; object-fit: cover; will-change: transform; }
 .about-visual .slides { position: relative; width: 100%; height: 130%; margin-top: -8%; will-change: transform; }
@@ -326,8 +332,8 @@ img.avatar { width: 48px; height: 48px; }
 .strip-sec { padding-block: 96px 104px; overflow: hidden; }
 .strip-sec .head { margin-bottom: 36px; }
 .strip { overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%); }
 .strip-track { display: flex; gap: 16px; width: max-content; animation: marquee 70s linear infinite; }
 .strip:hover .strip-track { animation-play-state: paused; }
 .strip img { display: block; height: clamp(190px, 24vw, 320px); width: auto; flex: none; }
@@ -1236,6 +1242,7 @@ img.avatar { width: 48px; height: 48px; }
     <p class="eyebrow">Life in Japan</p>
     <h1>留学生の生活情報</h1>
     <p class="lead">日本に来たばかりで、何から始めればいいか分からない人のために、TISAのメンバーがまとめています。項目を押すと本文が開きます。<br>For students who just arrived in Japan and are not sure where to start. Tap a topic to read more.</p>
+    <div class="official"><p>制度や手続きの正式な情報は、国際教育センターの「留学生からよくある質問」で確認してください。このページは、TISAのメンバーが学生の目線でまとめた案内です。<br><span>For official rules and procedures, check the International Center FAQ. This page is a guide written by TISA members from a student's point of view.</span></p><a class="btn line" href="https://global.support.ritsumei.ac.jp/hc/ja/categories/360005898053" target="_blank" rel="noopener">留学生からよくある質問 / FAQ ↗</a></div>
     <div class="btns" hidden>
       <a class="btn line" href="#life" data-scroll="life-first">すぐにやること</a>
       <a class="btn line" href="#life" data-scroll="life-good">やっておくといいこと</a>
@@ -1253,14 +1260,14 @@ img.avatar { width: 48px; height: 48px; }
         <h4>持ち物</h4><ul><li>在留カード</li><li>パスポート</li><li>日本国内のほかの市から引っ越した場合：転出証明書、マイナンバーカード（持っている人）</li></ul>
         <h4>手順</h4><ol><li>住んでいる市の役所へ行きます（OICのある茨木市に住んでいる人は茨木市役所）。</li><li>市民課の窓口で「転入届」を出します。</li><li>在留カードの裏面に、新しい住所が書かれます。</li><li>同じ日に国民健康保険に加入し、国民年金の「学生納付特例」についても相談します。</li><li>後日、マイナンバーの通知が郵送で届きます。アルバイトで必要になるので、大切に保管してください。</li></ol>
         <h4>ポイント</h4><ul><li>茨木市以外に住んでいる人は、自分の市の役所へ行ってください。</li><li>引っ越したときも、14日以内に同じ手続きが必要です。</li></ul>
-        <p class="links"><a href="https://www.city.ibaraki.osaka.jp/" target="_blank" rel="noopener">茨木市 公式サイト ↗</a></p>
+        <p class="links"><a href="https://www.city.ibaraki.osaka.jp/" target="_blank" rel="noopener">茨木市 公式サイト ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/35633209906451" target="_blank" rel="noopener">国際教育センターFAQ：日本に来た後の手続き ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/26129118394899" target="_blank" rel="noopener">国際教育センターFAQ：国民健康保険・国民年金 ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/26089045437203" target="_blank" rel="noopener">国際教育センターFAQ：マイナンバー制度 ↗</a></p>
       </div></details>
       <details><summary>② 銀行口座の開設（ゆうちょ銀行）</summary><div class="body">
         <p>留学生が作りやすいのは、ゆうちょ銀行です。アルバイトの給料や、携帯電話の料金の支払いに使います。</p>
         <h4>持ち物</h4><ul><li>現住所が書かれた在留カード</li><li>学生証</li><li>パスポート</li><li>日本の電話番号（あれば手続きがスムーズです）</li></ul>
         <h4>手順</h4><ol><li>ゆうちょ銀行の窓口がある郵便局へ行きます。</li><li>申込書を書きます。多言語の申込書作成サービスで、事前に作っておくこともできます。</li><li>本人確認書類を見せます。通帳は基本的にその場で受け取れます。</li><li>キャッシュカードは、1〜2週間ほどで住所に郵送されます。</li></ol>
         <h4>ポイント</h4><ul><li>申し込む日から3か月以内に在留期間が切れる場合は、口座を開設できません。</li><li>ゆうちょ手続きアプリでも申し込めますが、2026年6月14日以降に発行された在留カードは、当面アプリで使えません。窓口で手続きしてください。</li><li>口座やカードを他人に貸したり売ったりすることは犯罪です。</li></ul>
-        <p class="links"><a href="https://www.jp-bank.japanpost.jp/kaisetu/kat_index.html" target="_blank" rel="noopener">ゆうちょ銀行：口座開設のご案内 ↗</a></p>
+        <p class="links"><a href="https://www.jp-bank.japanpost.jp/kaisetu/kat_index.html" target="_blank" rel="noopener">ゆうちょ銀行：口座開設のご案内 ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/39061182983443" target="_blank" rel="noopener">国際教育センターFAQ：ゆうちょ銀行の口座開設 ↗</a></p>
       </div></details>
       <details><summary>③ 携帯電話の契約</summary><div class="body">
         <p>日本の電話番号は、いろいろな登録やアルバイトの応募に必要です。安いプランなら月1,000円前後からあります。</p>
@@ -1273,9 +1280,9 @@ img.avatar { width: 48px; height: 48px; }
         <h4>持ち物</h4><ul><li>裏面に資格外活動許可が書かれた在留カード</li><li>日本の銀行口座（給料の振込用）</li><li>マイナンバー</li><li>写真付きの履歴書（必要な場合）</li></ul>
         <h4>手順</h4><ol><li>「資格外活動許可」を取ります。空港で入国するときにもらえることが多く、もらっていない場合は出入国在留管理局で申請します。</li><li>仕事を探します。タウンワーク、バイトル、Indeedなどの求人サイト、大学の求人掲示、TISAのメンバーに聞くなどの方法があります。</li><li>応募して、書類を持って面接に行きます。</li><li>毎週の勤務時間を記録しておきます。</li></ol>
         <h4>ポイント</h4><ul><li>すべてのアルバイト先を合わせて、週28時間までです。どの曜日から数えても28時間を超えてはいけません。</li><li>大学が決めた長期休暇の間は、1日8時間まで働けます。</li><li>休学中はアルバイトができません。</li><li>風俗営業の店（キャバクラ、パチンコ、麻雀店など）では、掃除や皿洗いでも働けません。</li><li>ルールを破ると、在留資格を失うことがあります。</li></ul>
-        <p class="links"><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html" target="_blank" rel="noopener">出入国在留管理庁：資格外活動許可 ↗</a></p>
+        <p class="links"><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html" target="_blank" rel="noopener">出入国在留管理庁：資格外活動許可 ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/360059529333" target="_blank" rel="noopener">国際教育センターFAQ：アルバイトに必要な手続き ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/360057680054" target="_blank" rel="noopener">国際教育センターFAQ：アルバイトができる時間 ↗</a></p>
       </div></details>
-      <p class="memo">学生がまとめた案内です（2026年11月時点）。ルールは変わることがあるので、必ず公式サイトか、立命館大学の留学生の窓口で確認してください。</p>
+      <p class="memo">学生がまとめた案内です（2026年11月時点）。ルールは変わることがあるので、必ず公式サイトか、国際教育センターの<a href="https://global.support.ritsumei.ac.jp/hc/ja/categories/360005898053" target="_blank" rel="noopener">「留学生からよくある質問」</a>、留学生の窓口で確認してください。</p>
           <p class="memo"><b>それでも困ったら</b>　TISAに相談してください。水曜日の活動に来るか、InstagramのDMで連絡してください。</p>
     </div></div>
     <div class="cat" id="life-good"><div class="side"><h2>やっておくといいこと</h2><span class="sub">Good to do</span><span class="sub" style="font-size:14px;margin-top:6px">知っておくと、あとで困らずにすみます。</span></div><div class="items">
@@ -1283,7 +1290,7 @@ img.avatar { width: 48px; height: 48px; }
         <p>国民健康保険に入っていると、病院で払う医療費は原則3割になります。住所登録のときに、一緒に加入しておきましょう。</p>
         <h4>持ち物</h4><ul><li>マイナンバーカード（保険証として登録したもの）、または市から届く「資格確認書」</li><li>お金（病院によっては現金だけの場合があります）</li></ul>
         <h4>ポイント</h4><ul><li>2025年12月2日から、これまでの紙やカードの保険証は使えなくなりました。</li><li>マイナンバーカードを保険証として登録していない人には、市から「資格確認書」が届きます。申請はいりません。</li><li>保険に入っていないと、医療費は全額自分で払うことになります。</li></ul>
-        <p class="links"><a href="https://www.digital.go.jp/policies/mynumber/insurance-card" target="_blank" rel="noopener">デジタル庁：マイナンバーカードの健康保険証利用 ↗</a></p>
+        <p class="links"><a href="https://www.digital.go.jp/policies/mynumber/insurance-card" target="_blank" rel="noopener">デジタル庁：マイナンバーカードの健康保険証利用 ↗</a><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/26129118394899" target="_blank" rel="noopener">国際教育センターFAQ：国民健康保険・国民年金 ↗</a></p>
       </div></details>
       <details><summary>自転車に乗るとき</summary><div class="body">
         <p>OICへの通学に自転車を使う人も多いです。日本の自転車には、守らなければいけないルールがあります。</p>
@@ -1310,7 +1317,7 @@ img.avatar { width: 48px; height: 48px; }
         <h4>ポイント</h4><ul><li>期限を1日でも過ぎると、大きな問題になります。早めに準備してください。</li><li>必要な書類と手数料は、出入国在留管理庁のページで確認してください。</li></ul>
         <p class="links"><a href="https://www.moj.go.jp/isa/applications/procedures/16-3.html" target="_blank" rel="noopener">出入国在留管理庁：在留期間更新許可申請 ↗</a></p>
       </div></details>
-      <p class="memo">学生がまとめた案内です（2026年12月時点）。ルールは変わることがあるので、必ず公式サイトか、立命館大学の留学生の窓口で確認してください。</p>
+      <p class="memo">学生がまとめた案内です（2026年12月時点）。ルールは変わることがあるので、必ず公式サイトか、国際教育センターの<a href="https://global.support.ritsumei.ac.jp/hc/ja/categories/360005898053" target="_blank" rel="noopener">「留学生からよくある質問」</a>、留学生の窓口で確認してください。</p>
     </div></div>
     <div class="cat" id="life-items" hidden><div class="side"><h2>おすすめアイテム</h2><span class="sub">Useful items</span><span class="sub" style="font-size:14px;margin-top:6px">TISAのメンバーが使ってよかったものです。</span></div><div class="items">
       <details><summary>[アイテムを記入]</summary><div class="body"><p>[本文を準備中]</p></div></details>
@@ -1326,6 +1333,7 @@ img.avatar { width: 48px; height: 48px; }
       </div></details>
       <details><summary>引っ越したら、何をすればいいですか？</summary><div class="body">
         <p>新しい住所に住み始めてから14日以内に、新しい住所の市区町村の役所で住所を届け出ます。別の市から引っ越した場合は、前の市の役所で「転出届」を出してから行きます。銀行や携帯電話の住所も変えておきましょう。</p>
+        <p class="links"><a href="https://global.support.ritsumei.ac.jp/hc/ja/articles/46027692403731" target="_blank" rel="noopener">国際教育センターFAQ：在学中に引っ越ししたときの手続き ↗</a></p>
       </div></details>
       <details><summary>日本語があまり話せなくても、TISAに参加できますか？</summary><div class="body">
         <p>参加できます。留学生もメンバーとして活動しています。英語力は問いません。ふだんの活動は日本語が中心です。</p>
@@ -1448,10 +1456,6 @@ img.avatar { width: 48px; height: 48px; }
         <a href="https://www.ritsumei.ac.jp/studyabroad/planning/about/"><span>国際教育センターについて</span><span aria-hidden="true">↗</span></a>
         <a href="https://www.ritsumei.ac.jp/international/"><span>国際展開・留学</span><span aria-hidden="true">↗</span></a>
       </nav>
-      <div class="foot-aff">
-        <p class="k">所属 / AFFILIATION</p>
-        <a class="uni" href="https://www.ritsumei.ac.jp/"><img src="images/ritsumeikan-logo.png" alt="立命館大学 RITSUMEIKAN UNIVERSITY"></a>
-      </div>
     </div>
     <div class="foot-bottom"><span>このサイトは学生団体 OIC TISA が運営している。</span><span>© 2026 OIC TISA</span></div>
   </div>
