@@ -338,6 +338,8 @@ img.avatar { width: 48px; height: 48px; }
 .strip:hover .strip-track { animation-play-state: paused; }
 .strip img { display: block; height: clamp(190px, 24vw, 320px); width: auto; flex: none; }
 .strip-track > img:nth-child(odd) { margin-top: 28px; }
+.strip-track > img:nth-child(n+10):nth-child(odd) { margin-top: 0; }
+.strip-track > img:nth-child(n+10):nth-child(even) { margin-top: 28px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .join-band { position: relative; isolation: isolate; overflow: hidden; color: #ffffff; padding-block: clamp(96px, 12vw, 160px); }
 .join-band .bg { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; z-index: -2; will-change: transform; }
@@ -474,21 +476,25 @@ img.avatar { width: 48px; height: 48px; }
 [hidden] { display: none !important; }
 
 
-/* 部員募集の広告（右上） */
-.recruit { position: fixed; right: 20px; top: 84px; z-index: 50; width: 176px; background: #ffffff; color: #111111; border: 1px solid #111111; box-shadow: 6px 6px 0 rgba(17,17,17,.9); padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+/* 部員募集の広告（右上。右端のタブで出し入れできる） */
+.recruit { position: fixed; right: 0; top: 84px; z-index: 50; width: 176px; background: #ffffff; color: #111111; border: 1px solid #111111; border-right: 0; box-shadow: 6px 6px 0 rgba(17,17,17,.9); padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transition: transform .35s ease, box-shadow .35s ease; }
 .recruit::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tri); }
 .recruit .tag { margin: 4px 0 0; background: var(--mark); padding: 4px 10px; font-size: 17px; font-weight: 800; letter-spacing: .02em; }
 .recruit .en { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
 .recruit .code { display: block; width: 124px; height: 124px; margin-top: 4px; image-rendering: pixelated; }
 .recruit .ig { font-size: 12px; font-weight: 700; color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
-.recruit .x { position: absolute; right: 4px; top: 8px; width: 24px; height: 24px; border: 0; background: transparent; font-size: 18px; line-height: 1; cursor: pointer; color: #555b66; }
-.recruit.is-closed { display: none; }
+.recruit .pull { position: absolute; right: 100%; top: -1px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border: 1px solid #111111; border-right: 0; background: var(--mark); color: #111111; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
+.recruit .pull .t { writing-mode: vertical-rl; }
+.recruit .pull .a { font-size: 12px; line-height: 1; transition: transform .35s ease; }
+.recruit.is-in { transform: translateX(100%); box-shadow: none; }
+.recruit.is-in .pull .a { transform: rotate(180deg); }
 @media (max-width: 700px) {
-  .recruit { top: auto; bottom: 14px; right: 14px; width: auto; flex-direction: row; gap: 10px; padding: 12px 40px 12px 12px; box-shadow: 4px 4px 0 rgba(17,17,17,.9); }
+  .recruit { top: auto; bottom: 14px; width: auto; flex-direction: row; gap: 10px; padding: 12px 14px 12px 12px; box-shadow: 4px 4px 0 rgba(17,17,17,.9); }
   .recruit .en, .recruit .code { display: none; }
   .recruit .tag { margin: 0; font-size: 15px; }
-  .recruit .x { top: 50%; transform: translateY(-50%); }
+  .recruit .pull { top: auto; bottom: -1px; padding: 8px 5px; font-size: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { .recruit, .recruit .pull .a { transition: none; } }
 </style>
 
 <div class="topline"></div>
@@ -506,9 +512,9 @@ img.avatar { width: 48px; height: 48px; }
   </div>
 </header>
 
-<!-- ===== 部員募集の広告（右上に出る。いらなくなったら この aside を消す） ===== -->
+<!-- ===== 部員募集の広告（右上。右端のタブで出し入れできる。いらなくなったら この aside を消す） ===== -->
 <aside class="recruit" id="recruit" aria-label="部員募集">
-  <button class="x" type="button" aria-label="閉じる">×</button>
+  <button class="pull" type="button" aria-controls="recruit" aria-expanded="true" aria-label="部員募集の広告をしまう"><span class="a" aria-hidden="true">▶</span><span class="t">部員募集</span></button>
   <p class="tag">部員募集中！</p>
   <p class="en">Members wanted</p>
   <img class="code" src="images/instagram-qr.png" alt="TISAのInstagram（@oictisa）を開くQRコード" width="124" height="124">
@@ -579,7 +585,7 @@ img.avatar { width: 48px; height: 48px; }
 
   <section class="strip-sec" aria-label="活動写真">
     <div class="wrap"><div class="head"><p class="eyebrow">Gallery</p><h2 class="h2">TISAの毎日</h2><p class="sub">イベントや活動の様子 / Moments from our events</p></div></div>
-    <div class="strip"><div class="strip-track"><img src="images/home/strip/01.jpg" alt="" loading="lazy"><img src="images/home/strip/02.jpg" alt="" loading="lazy"><img src="images/home/strip/03.jpg" alt="" loading="lazy"><img src="images/home/strip/04.jpg" alt="" loading="lazy"><img src="images/home/strip/05.jpg" alt="" loading="lazy"><img src="images/home/strip/06.jpg" alt="" loading="lazy"><img src="images/home/strip/07.jpg" alt="" loading="lazy"><img src="images/home/strip/08.jpg" alt="" loading="lazy"><img src="images/home/strip/09.jpg" alt="" loading="lazy"><img src="images/home/strip/10.jpg" alt="" loading="lazy"><img src="images/home/strip/11.jpg" alt="" loading="lazy"><img src="images/home/strip/01.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/02.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/03.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/04.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/05.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/06.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/07.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/08.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/09.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/10.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/11.jpg" alt="" aria-hidden="true" loading="lazy"></div></div>
+    <div class="strip"><div class="strip-track"><img src="images/home/strip/01.jpg" alt="" loading="lazy"><img src="images/home/strip/02.jpg" alt="" loading="lazy"><img src="images/home/strip/04.jpg" alt="" loading="lazy"><img src="images/home/strip/05.jpg" alt="" loading="lazy"><img src="images/home/strip/07.jpg" alt="" loading="lazy"><img src="images/home/strip/08.jpg" alt="" loading="lazy"><img src="images/home/strip/09.jpg" alt="" loading="lazy"><img src="images/home/strip/10.jpg" alt="" loading="lazy"><img src="images/home/strip/11.jpg" alt="" loading="lazy"><img src="images/home/strip/01.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/02.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/04.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/05.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/07.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/08.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/09.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/10.jpg" alt="" aria-hidden="true" loading="lazy"><img src="images/home/strip/11.jpg" alt="" aria-hidden="true" loading="lazy"></div></div>
   </section>
 
   <section class="section soft" id="events">
@@ -597,7 +603,7 @@ img.avatar { width: 48px; height: 48px; }
       </div>
       <div class="cards">
         <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/01.jpg" alt="茶道体験の茶室の様子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
       </div>
       <div class="btns" style="margin-top:0"><a class="btn line" href="#events">すべてのイベントを見る / All events</a></div>
@@ -620,8 +626,7 @@ img.avatar { width: 48px; height: 48px; }
   <section class="about-feature ev-hero">
     <div class="about-top">
       <figure class="about-visual"><div class="slides" data-slides data-parallax="-0.14">
-        <img src="images/home/events-1.jpg" alt="茶道体験で茶室に並んで座る参加者" class="is-on">
-        <img src="images/events/fireworks-2026/01.jpg" alt="手持ち花火イベントの集合写真" loading="lazy">
+        <img src="images/events/fireworks-2026/01.jpg" alt="手持ち花火イベントの集合写真" class="is-on">
         <img src="images/events/t-sports-2026/01.jpg" alt="T-SPORTSの集合写真" loading="lazy">
         <img src="images/events/welcome-2026/01.jpg" alt="新入生歓迎会の様子" loading="lazy">
         <img src="images/events/world-cooking-2026/01.jpg" alt="World Cooking Partyで料理する様子" loading="lazy">
@@ -658,7 +663,7 @@ img.avatar { width: 48px; height: 48px; }
         <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="https://www.instagram.com/oictisa/p/DfDfc5eE0Lq/" target="_blank" rel="noopener"><div class="photo" hidden>[写真 / Photo]</div><div class="body"><span class="d">2026.10.28</span><h3>TISA Halloween Night</h3><p>留学生と日本人学生の混合チームで、光る粘土のジャック・オー・ランタンを作った。材料はハロウィンクイズで勝ち取る</p><span class="more">Instagramで見る ↗</span></div></a>
         <a class="card card-link" href="https://www.instagram.com/oictisa/p/DeGgrgLTZ9m/" target="_blank" rel="noopener"><div class="photo" hidden>[写真 / Photo]</div><div class="body"><span class="d">2026.10.25 <span class="tag" style="margin-left:6px">同志社大学と合同</span></span><h3>国際スポーツフェスティバル「りつどう」</h3><p>同志社大学京田辺キャンパスで、大学や国をこえてスポーツで交流した</p><span class="more">Instagramで見る ↗</span></div></a>
-        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/01.jpg" alt="茶道体験の茶室の様子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="#ev-potluck-2026"><img class="photo" src="images/events/potluck-2026/01.jpg" alt="Potluck Partyの会場の様子"><div class="body"><span class="d">2026.10.03</span><h3>Potluck Party</h3><p>食べ物を持ち寄って、クイズなどのゲームを楽しむ</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="#ev-camp-2026"><img class="photo" src="images/events/camp-2026/01.jpg" alt="TISA合宿の集合写真"><div class="body"><span class="d">2026.08.29–30</span><h3>TISA合宿</h3><span class="more">詳しく見る →</span></div></a>
@@ -881,10 +886,7 @@ img.avatar { width: 48px; height: 48px; }
     <div class="wrap stack">
       <div class="head"><p class="eyebrow">Photos</p><h2 class="h2">活動の様子</h2></div>
       <div class="gallery">
-        <figure class="wide"><img src="images/events/sado-2026/01.jpg" alt="活動の様子 1" loading="lazy"></figure>
-        <figure><img src="images/events/sado-2026/02.jpg" alt="活動の様子 2" loading="lazy"></figure>
-        <figure><img src="images/events/sado-2026/03.jpg" alt="活動の様子 3" loading="lazy"></figure>
-        <figure><img src="images/events/sado-2026/04.jpg" alt="活動の様子 4" loading="lazy"></figure>
+        <figure><img src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -1566,10 +1568,21 @@ img.avatar { width: 48px; height: 48px; }
 (function () {
   var box = document.getElementById('recruit');
   if (!box) return;
-  try { if (sessionStorage.getItem('recruitClosed') === '1') box.classList.add('is-closed'); } catch (e) {}
-  box.querySelector('.x').addEventListener('click', function () {
-    box.classList.add('is-closed');
-    try { sessionStorage.setItem('recruitClosed', '1'); } catch (e) {}
+  var btn = box.querySelector('.pull');
+  var inner = box.querySelectorAll('.ig');
+  function set(isIn) {
+    box.classList.toggle('is-in', isIn);
+    btn.setAttribute('aria-expanded', isIn ? 'false' : 'true');
+    btn.setAttribute('aria-label', isIn ? '部員募集の広告を出す' : '部員募集の広告をしまう');
+    for (var i = 0; i < inner.length; i++) inner[i].tabIndex = isIn ? -1 : 0;
+  }
+  var saved = null;
+  try { saved = sessionStorage.getItem('recruitIn'); } catch (e) {}
+  set(saved === '1');
+  btn.addEventListener('click', function () {
+    var isIn = !box.classList.contains('is-in');
+    set(isIn);
+    try { sessionStorage.setItem('recruitIn', isIn ? '1' : '0'); } catch (e) {}
   });
 })();
 </script>
