@@ -11,6 +11,7 @@
 <link rel="icon" href="logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
 /* Layout: one site, five views (home / members / exchange / life / join) switched by the URL hash; white page, black rules, one blue accent, yellow only for small tags */
@@ -26,7 +27,6 @@
   --mark: #ffde59;
   --green: #45b649;
   --green-ink: #23853a;
-  --globe: #2f86e0;
   --tri: linear-gradient(90deg, var(--accent) 0 60%, var(--green) 60% 80%, var(--mark) 80% 100%);
   --mark-fg: #111111;
   --band: #111111;
@@ -173,18 +173,7 @@ a.card-link:hover h3 { text-decoration: underline; }
 .kv .memo { padding-block: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 .staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.person { background: var(--bg); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.person .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.person .who { display: flex; align-items: center; gap: 12px; }
-.avatar { width: 48px; height: 48px; flex: none; background: var(--ph); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); }
-img.photo, img.avatar { display: block; width: 100%; height: auto; object-fit: cover; }
-img.avatar { width: 48px; height: 48px; }
-.person .nm { font-size: 17px; font-weight: 700; line-height: 1.4; }
-.person .role { font-size: 13px; color: var(--muted); line-height: 1.4; }
-.mini { display: flex; flex-direction: column; border-top: 1px solid var(--strong); }
-.mini div { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
-.mini span:first-child { color: var(--muted); font-size: 13px; }
-.mini span:last-child { font-weight: 600; text-align: right; }
+img.photo { display: block; width: 100%; height: auto; object-fit: cover; }
 
 .notes { display: flex; flex-wrap: wrap; gap: 24px 48px; background: var(--bg); border: 1px solid var(--line); padding: 32px; }
 .notes h3 { flex: 1 1 220px; margin: 0; font-size: 20px; font-weight: 700; }
@@ -202,16 +191,6 @@ img.avatar { width: 48px; height: 48px; }
 .grid-list span { font-size: 13px; color: var(--muted); }
 
 .officers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.officer { background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; }
-.officer .photo { aspect-ratio: 4 / 3; }
-.officer .body { padding: 20px; display: flex; flex-direction: column; gap: 4px; }
-.officer .role { font-size: 13px; color: var(--muted); }
-.officer .nm { font-size: 18px; font-weight: 700; }
-.officer .meta { font-size: 13px; color: var(--muted); }
-.officer .say { margin-top: 8px; font-size: 14px; }
-.message { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; }
-.message .photo { flex: 0 0 160px; aspect-ratio: 4 / 5; }
-.message .txt { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 65ch; }
 
 .qr { flex: 1 1 220px; min-width: 0; max-width: 320px; background: var(--bg); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .qr img { display: block; width: 100%; max-width: 200px; height: auto; background: #ffffff; padding: 12px; image-rendering: pixelated; }
@@ -250,14 +229,10 @@ img.avatar { width: 48px; height: 48px; }
 .cat details .body { padding-bottom: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: var(--muted); max-width: 65ch; }
 .cat details .body h4 { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--fg, #111); }
 .cat details .body ul, .cat details .body ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
-.cat details .body .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.cat details .body .links a { font-weight: 600; }
 .official { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; max-width: 900px; padding: 20px 24px; background: var(--soft); border-left: 4px solid var(--accent); }
 .official p { flex: 1 1 360px; font-size: 15px; }
 .official p span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .official .btn { flex: none; min-height: 48px; padding: 0 20px; font-size: 15px; }
-.cat .order { margin: 0 0 8px; padding: 14px 16px; background: var(--soft); font-size: 16px; }
-.cat .order small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .cat .memo { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
 .apply .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
@@ -276,15 +251,10 @@ img.avatar { width: 48px; height: 48px; }
 .foot-org p { font-size: 14px; }
 .foot-org p.addr { font-size: 13px; color: var(--band-muted); }
 .foot-links { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; }
-.foot-links .k, .foot-aff .k { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--band-muted); }
+.foot-links .k { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--band-muted); }
 .foot-links a { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-top: 1px solid var(--band-line); font-size: 14px; text-decoration: none; }
 .foot-links a:last-of-type { border-bottom: 1px solid var(--band-line); }
 .foot-links a:hover { color: var(--band-muted); }
-.foot-aff { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; }
-.uni { background: #e5e7eb; color: #111111; min-height: 112px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; text-decoration: none; }
-.uni small { font-size: 12px; color: #555b66; }
-.uni b { font-size: 18px; letter-spacing: 0.06em; }
-.uni i { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
 .foot-bottom { border-top: 1px solid var(--band-line); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--band-muted); }
 
 /* Motion: hero photo slideshow with soft edges, soft-edged photo under TISAとは, scroll reveal and light parallax (all off with reduced motion) */
@@ -295,7 +265,6 @@ img.avatar { width: 48px; height: 48px; }
 .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2.2s ease; animation: drift 18s ease-in-out infinite alternate; }
 .hero-bg img.is-on { opacity: 1; }
 @keyframes drift { from { transform: scale(1.01) translate(0, 0); } to { transform: scale(1.04) translate(-0.8%, -0.5%); } }
-.hero-word { position: absolute; left: -0.04em; bottom: -0.18em; z-index: -2; margin: 0; font-size: clamp(88px, 17vw, 240px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: rgba(15, 98, 196, 0.06); white-space: nowrap; pointer-events: none; }
 .hero h1, .hero .lead-en, .hero .lead { text-shadow: 0 0 18px #ffffff, 0 0 2px #ffffff; }
 @media (min-width: 801px) and (max-width: 1100px) { .hero-bg { left: 46%; opacity: 0.7; } }
 @media (max-width: 800px) {
@@ -441,27 +410,7 @@ img.avatar { width: 48px; height: 48px; }
   .up-actions { flex-direction: row; flex-wrap: wrap; }
   .info-grid { grid-template-columns: 1fr; }
 }
-.collage { display: grid; grid-template-columns: 2fr 1fr 1fr; height: clamp(260px, 32vw, 440px); gap: 12px; margin-top: 12px; }
-.collage .cslot { position: relative; overflow: hidden; min-width: 0; background: var(--ph); }
-.collage .cslot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
-.collage .cslot img.is-on { opacity: 1; }
-.collage .cslot img { animation: drift 16s ease-in-out infinite alternate; }
-.collage .cslot:nth-child(2) img { animation-duration: 19s; animation-direction: alternate-reverse; }
-.collage .cslot:nth-child(3) img { animation-duration: 22s; }
-@media (prefers-reduced-motion: reduce) { .collage .cslot img { animation: none; transition: none; } }
-.collage .cslot:nth-child(3) img { object-position: 50% 35%; }
-@media (max-width: 700px) {
-  .collage { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; height: auto; }
-  .collage .cslot:first-child { grid-column: 1 / -1; }
-}
-.tag.closed { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
-.rain-visual { position: relative; overflow: hidden; isolation: isolate; height: clamp(200px, 26vw, 320px); margin-top: 8px; background: linear-gradient(160deg, #0b2a55 0%, #1f5fa8 55%, #86bdf0 100%); color: #ffffff; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: clamp(20px, 3vw, 36px); }
-.rain-visual::before { content: ""; position: absolute; inset: -40% -10%; z-index: -1; background-image: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 22px); animation: rain 0.9s linear infinite; }
-.rain-visual::after { content: ""; position: absolute; right: -80px; top: -90px; z-index: -1; width: 340px; height: 340px; background: radial-gradient(circle, rgba(255, 222, 89, 0.85) 0%, rgba(255, 222, 89, 0.25) 38%, transparent 70%); }
-.rain-visual b { font-size: clamp(40px, 7vw, 84px); line-height: 1; letter-spacing: 0.04em; }
-.rain-visual small { font-size: 15px; opacity: 0.85; }
 @keyframes rain { from { transform: translate(0, 0); } to { transform: translate(-8px, 44px); } }
-@media (prefers-reduced-motion: reduce) { .rain-visual::before { animation: none; } }
 .ev-hero { padding-bottom: 8px; }
 .ev-hero .about-visual { height: clamp(260px, 40vw, 480px); }
 .ev-hero .slides img { animation: drift 18s ease-in-out infinite alternate; }
@@ -472,9 +421,7 @@ img.avatar { width: 48px; height: 48px; }
   .hero-bg img { animation: none; transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
-.uni img { display: block; width: 100%; max-width: 240px; height: auto; }
 [hidden] { display: none !important; }
-
 
 /* 部員募集の広告（右上。右端のタブで出し入れできる） */
 .recruit { position: fixed; right: 0; top: 84px; z-index: 50; width: 176px; background: #ffffff; color: #111111; border: 1px solid #111111; border-right: 0; box-shadow: 6px 6px 0 rgba(17,17,17,.9); padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transition: transform .35s ease, box-shadow .35s ease; }
@@ -527,10 +474,10 @@ img.avatar { width: 48px; height: 48px; }
 <div data-page="home" id="top">
   <div class="hero-wrap">
   <div class="hero-bg" aria-hidden="true" data-slides data-parallax="0.25">
-    <img src="images/home/hero-1.jpg" alt="" class="is-on">
-    <img src="images/home/hero-2.jpg" alt="">
-    <img src="images/home/hero-3.jpg" alt="">
-    <img src="images/home/hero-4.jpg" alt="">
+    <img src="images/home/hero-1.jpg" alt="" class="is-on" fetchpriority="high">
+    <img src="images/home/hero-2.jpg" alt="" fetchpriority="low">
+    <img src="images/home/hero-3.jpg" alt="" fetchpriority="low">
+    <img src="images/home/hero-4.jpg" alt="" fetchpriority="low">
   </div>
   <section class="wrap hero">
     <p class="eyebrow">Tutors for International Students Assembly</p>
@@ -547,7 +494,7 @@ img.avatar { width: 48px; height: 48px; }
   <section class="about-feature" id="about">
     <div class="about-top">
       <figure class="about-visual"><div class="slides" data-slides data-parallax="-0.14">
-        <img src="images/home/about-0.jpg" alt="TISA合宿の集合写真" class="is-on">
+        <img src="images/home/about-0.jpg" alt="TISA合宿の集合写真" class="is-on" loading="lazy">
         <img src="images/home/about-1.jpg" alt="茶道体験の茶室での記念写真" loading="lazy">
         <img src="images/home/about-2.jpg" alt="手持ち花火イベントの集合写真" loading="lazy">
         <img src="images/home/about-3.jpg" alt="T-SPORTSの集合写真" loading="lazy">
@@ -602,9 +549,9 @@ img.avatar { width: 48px; height: 48px; }
         <span class="n" hidden>[場所・時間を記入]</span>
       </div>
       <div class="cards">
-        <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子" loading="lazy"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子" loading="lazy"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子" loading="lazy"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
       </div>
       <div class="btns" style="margin-top:0"><a class="btn line" href="#events">すべてのイベントを見る / All events</a></div>
     </div>
@@ -626,7 +573,7 @@ img.avatar { width: 48px; height: 48px; }
   <section class="about-feature ev-hero">
     <div class="about-top">
       <figure class="about-visual"><div class="slides" data-slides data-parallax="-0.14">
-        <img src="images/events/fireworks-2026/01.jpg" alt="手持ち花火イベントの集合写真" class="is-on">
+        <img src="images/events/fireworks-2026/01.jpg" alt="手持ち花火イベントの集合写真" class="is-on" loading="lazy">
         <img src="images/events/t-sports-2026/01.jpg" alt="T-SPORTSの集合写真" loading="lazy">
         <img src="images/events/welcome-2026/01.jpg" alt="新入生歓迎会の様子" loading="lazy">
         <img src="images/events/world-cooking-2026/01.jpg" alt="World Cooking Partyで料理する様子" loading="lazy">
@@ -658,20 +605,20 @@ img.avatar { width: 48px; height: 48px; }
       <div class="head"><p class="eyebrow">Archive</p><h2 class="h2">これまでのイベント</h2><p class="sub">Past events</p></div>
       <h3 class="h2" style="font-size:clamp(22px,2.4vw,28px)">2026年度 <span class="sub" style="font-weight:400">April 2026 – March 2027</span></h3>
       <div class="cards">
-        <a class="card card-link" href="#ev-movieat-2026"><img class="photo" src="images/events/movieat-2026/01.jpg" alt="MOVIEATの集合写真"><div class="body"><span class="d">2026.11.18</span><h3>MOVIEAT</h3><p>軽食を食べながら、映画「天気の子」をみんなで観る</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-movieat-2026"><img class="photo" src="images/events/movieat-2026/01.jpg" alt="MOVIEATの集合写真" loading="lazy"><div class="body"><span class="d">2026.11.18</span><h3>MOVIEAT</h3><p>軽食を食べながら、映画「天気の子」をみんなで観る</p><span class="more">詳しく見る →</span></div></a>
         <article class="card"><div class="photo" hidden>[写真 / Photo]</div><div class="body"><span class="d">2026.11.11 <span class="tag" style="margin-left:6px">内部イベント</span></span><h3>TISAタコパ</h3><p>ポッキーの日に開いたメンバー向けのたこ焼きパーティー。4チーム対抗で具材を取り合った</p></div></article>
-        <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-global-week-2026"><img class="photo" src="images/events/global-week-2026/01.jpg" alt="Global Weekの会場の様子" loading="lazy"><div class="body"><span class="d">2026.11.01</span><h3>Global Week</h3><p>世界の伝統遊び体験ブース</p><span class="more">詳しく見る →</span></div></a>
         <a class="card card-link" href="https://www.instagram.com/oictisa/p/DfDfc5eE0Lq/" target="_blank" rel="noopener"><div class="photo" hidden>[写真 / Photo]</div><div class="body"><span class="d">2026.10.28</span><h3>TISA Halloween Night</h3><p>留学生と日本人学生の混合チームで、光る粘土のジャック・オー・ランタンを作った。材料はハロウィンクイズで勝ち取る</p><span class="more">Instagramで見る ↗</span></div></a>
         <a class="card card-link" href="https://www.instagram.com/oictisa/p/DeGgrgLTZ9m/" target="_blank" rel="noopener"><div class="photo" hidden>[写真 / Photo]</div><div class="body"><span class="d">2026.10.25 <span class="tag" style="margin-left:6px">同志社大学と合同</span></span><h3>国際スポーツフェスティバル「りつどう」</h3><p>同志社大学京田辺キャンパスで、大学や国をこえてスポーツで交流した</p><span class="more">Instagramで見る ↗</span></div></a>
-        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-potluck-2026"><img class="photo" src="images/events/potluck-2026/01.jpg" alt="Potluck Partyの会場の様子"><div class="body"><span class="d">2026.10.03</span><h3>Potluck Party</h3><p>食べ物を持ち寄って、クイズなどのゲームを楽しむ</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-camp-2026"><img class="photo" src="images/events/camp-2026/01.jpg" alt="TISA合宿の集合写真"><div class="body"><span class="d">2026.08.29–30</span><h3>TISA合宿</h3><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-fireworks-2026"><img class="photo" src="images/events/fireworks-2026/01.jpg" alt="手持ち花火の様子"><div class="body"><span class="d">2026.07.15</span><h3>手持ち花火</h3><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-t-sports-2026"><img class="photo" src="images/events/t-sports-2026/01.jpg" alt="T-SPORTSの様子"><div class="body"><span class="d">2026.07.06</span><h3>T-SPORTS</h3><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-tsai-2026"><img class="photo" src="images/events/tsai-2026/01.jpg" alt="TSAIの様子"><div class="body"><span class="d">2026.06.24</span><h3>TSAI</h3><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-world-cooking-2026"><img class="photo" src="images/events/world-cooking-2026/01.jpg" alt="World Cooking Partyの様子"><div class="body"><span class="d">2026.05.13</span><h3>World Cooking Party</h3><p>各国の料理を作りながら留学生と交流。タコス、トッポキ、たこ焼き</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#ev-welcome-2026"><img class="photo" src="images/events/welcome-2026/01.jpg" alt="新入生歓迎会の様子"><div class="body"><span class="d">2026.04.29 <span class="tag" style="margin-left:6px">新歓</span></span><h3>新入生歓迎会</h3><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-sado-2026"><img class="photo" src="images/events/sado-2026/04.jpg" alt="茶道体験で出たお抹茶とお菓子" loading="lazy"><div class="body"><span class="d">2026.10.17</span><h3>茶道体験</h3><p>宇治の茶室で、本格的な茶道を体験</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-potluck-2026"><img class="photo" src="images/events/potluck-2026/01.jpg" alt="Potluck Partyの会場の様子" loading="lazy"><div class="body"><span class="d">2026.10.03</span><h3>Potluck Party</h3><p>食べ物を持ち寄って、クイズなどのゲームを楽しむ</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-brazil-festival-2026"><img class="photo" src="images/events/brazil-festival-2026/01.jpg" alt="ブラジルフェスティバルの会場の様子" loading="lazy"><div class="body"><span class="d">2026.09.23</span><h3>ブラジルフェスティバル</h3><p>かき氷とラムネの出展、楽器作りワークショップの手伝い</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-camp-2026"><img class="photo" src="images/events/camp-2026/01.jpg" alt="TISA合宿の集合写真" loading="lazy"><div class="body"><span class="d">2026.08.29–30</span><h3>TISA合宿</h3><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-fireworks-2026"><img class="photo" src="images/events/fireworks-2026/01.jpg" alt="手持ち花火の様子" loading="lazy"><div class="body"><span class="d">2026.07.15</span><h3>手持ち花火</h3><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-t-sports-2026"><img class="photo" src="images/events/t-sports-2026/01.jpg" alt="T-SPORTSの様子" loading="lazy"><div class="body"><span class="d">2026.07.06</span><h3>T-SPORTS</h3><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-tsai-2026"><img class="photo" src="images/events/tsai-2026/01.jpg" alt="TSAIの様子" loading="lazy"><div class="body"><span class="d">2026.06.24</span><h3>TSAI</h3><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-world-cooking-2026"><img class="photo" src="images/events/world-cooking-2026/01.jpg" alt="World Cooking Partyの様子" loading="lazy"><div class="body"><span class="d">2026.05.13</span><h3>World Cooking Party</h3><p>各国の料理を作りながら留学生と交流。タコス、トッポキ、たこ焼き</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#ev-welcome-2026"><img class="photo" src="images/events/welcome-2026/01.jpg" alt="新入生歓迎会の様子" loading="lazy"><div class="body"><span class="d">2026.04.29 <span class="tag" style="margin-left:6px">新歓</span></span><h3>新入生歓迎会</h3><span class="more">詳しく見る →</span></div></a>
       </div>
       <h3 class="h2" style="font-size:clamp(22px,2.4vw,28px);margin-top:32px">2025年度 <span class="sub" style="font-weight:400">April 2025 – March 2026</span></h3>
       <div class="cards">
@@ -1037,8 +984,8 @@ img.avatar { width: 48px; height: 48px; }
   <section class="section ruled" style="padding-top:48px">
     <div class="wrap">
       <div class="cards">
-        <a class="card card-link" href="#exchange"><img class="photo" src="images/exchange/hero.jpg" alt="テーブルを囲んで話す学生たち"><div class="body"><span class="d">言語交換 / Language exchange</span><h3>TISA Talk</h3><p>話しながら、お互いの言葉を学び合う。言語や興味をもとに、1対1か3〜4人のグループを組みます。</p><span class="more">詳しく見る →</span></div></a>
-        <a class="card card-link" href="#movieat"><img class="photo" src="images/events/movieat-2026/01.jpg" alt="MOVIEATで映画を観る学生たち"><div class="body"><span class="d">映画上映会 / Movie night</span><h3>MOVIEAT</h3><p>軽食を食べながら、留学生と日本人学生で一緒に映画を観ます。</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#exchange"><img class="photo" src="images/exchange/hero.jpg" alt="テーブルを囲んで話す学生たち" loading="lazy"><div class="body"><span class="d">言語交換 / Language exchange</span><h3>TISA Talk</h3><p>話しながら、お互いの言葉を学び合う。言語や興味をもとに、1対1か3〜4人のグループを組みます。</p><span class="more">詳しく見る →</span></div></a>
+        <a class="card card-link" href="#movieat"><img class="photo" src="images/events/movieat-2026/01.jpg" alt="MOVIEATで映画を観る学生たち" loading="lazy"><div class="body"><span class="d">映画上映会 / Movie night</span><h3>MOVIEAT</h3><p>軽食を食べながら、留学生と日本人学生で一緒に映画を観ます。</p><span class="more">詳しく見る →</span></div></a>
       </div>
     </div>
   </section>
@@ -1096,7 +1043,7 @@ img.avatar { width: 48px; height: 48px; }
 <div data-page="exchange" hidden>
   <section class="about-feature">
     <div class="about-top">
-      <figure class="about-visual"><img src="images/exchange/hero.jpg" alt="テーブルを囲んで話す学生たち" data-parallax="-0.14"></figure>
+      <figure class="about-visual"><img src="images/exchange/hero.jpg" alt="テーブルを囲んで話す学生たち" data-parallax="-0.14" loading="lazy"></figure>
     </div>
     <div class="wrap">
       <div class="about-panel" style="display:flex;flex-direction:column;gap:18px">
@@ -1398,7 +1345,7 @@ img.avatar { width: 48px; height: 48px; }
       </div>
       <div class="qr">
         <p class="k">INSTAGRAM</p>
-        <img src="images/instagram-qr.png" alt="TISAのInstagram（@oictisa）を開くQRコード" width="248" height="248">
+        <img src="images/instagram-qr.png" alt="TISAのInstagram（@oictisa）を開くQRコード" width="248" height="248" loading="lazy">
         <p class="sub" style="font-size:14px">読み取ると @oictisa が開きます<br>Scan to open @oictisa</p>
       </div>
     </div>
@@ -1444,8 +1391,8 @@ img.avatar { width: 48px; height: 48px; }
   function show() {
     var r = current();
     document.querySelectorAll('[data-page]').forEach(function (p) { p.hidden = p.getAttribute('data-page') !== r; });
+    var navR = r.indexOf('ev-') === 0 ? 'events' : (r === 'exchange' || r === 'movieat') ? 'projects' : r;
     document.querySelectorAll('.nav [data-route]').forEach(function (a) {
-      var navR = r.indexOf('ev-') === 0 ? 'events' : (r === 'exchange' || r === 'movieat') ? 'projects' : r;
       if (a.getAttribute('data-route') === navR) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
@@ -1520,9 +1467,10 @@ img.avatar { width: 48px; height: 48px; }
       });
       ticking = false;
     }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', update);
-    window.addEventListener('hashchange', function () { requestAnimationFrame(update); });
+    window.addEventListener('hashchange', queue);
     update();
   }
 })();
